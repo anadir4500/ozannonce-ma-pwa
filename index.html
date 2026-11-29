@@ -611,6 +611,36 @@ const SUB_RULES = [
   ['jeux',           /jeux|jouet|toy|game|juego|juguete|ألعاب|العاب|لعب/],
   ['autres',         /autre|other|otro|أخرى|اخرى/],
 ];
+
+/* --- Sous-catégories supplémentaires (Maison, Mode, Enfants…) --- */
+Object.assign(SUB_META, {
+  maison:{icon:'🏡'}, mode:{icon:'👗'}, enfants:{icon:'🧸'}, sport:{icon:'⚽'}, livres:{icon:'📚'},
+  informatique:{icon:'💻'}, telephones:{icon:'📱'}, animalerie:{icon:'🐾'}, beaute:{icon:'💄'}
+});
+// insérées avant la règle « autres » (qui doit rester la dernière)
+SUB_RULES.splice(SUB_RULES.length - 1, 0,
+  ['maison',       /maison|decoration|\bdeco\b|home|decor|hogar|casa|منزل|ديكور/],
+  ['mode',         /\bmode\b|fashion|\bmoda\b|accessoir|accesorios|موضة|أزياء|ازياء|إكسسوار|اكسسوار/],
+  ['enfants',      /enfant|bebe|baby|babies|kids|children|ni[nñ]o|beb[eé]|أطفال|اطفال|رضع|طفل/],
+  ['sport',        /\bsport|deporte|رياض/],
+  ['livres',       /livre|book|libro|كتب|كتاب/],
+  ['informatique', /informatique|computer|inform[aá]tica|حاسوب|كمبيوتر|إعلامي/],
+  ['telephones',   /telephon|phone|tel[eé]fono|هاتف|هواتف/],
+  ['animalerie',   /animal|mascota|حيوان/],
+  ['beaute',       /beaute|beauty|belleza|جمال|تجميل/]
+);
+const SUB_I18N = {
+  fr:{maison:'Maison & Déco', mode:'Mode & Accessoires', enfants:'Enfants & Bébés', sport:'Sport & Loisirs', livres:'Livres', informatique:'Informatique', telephones:'Téléphones', animalerie:'Animalerie', beaute:'Beauté'},
+  en:{maison:'Home & Decor', mode:'Fashion & Accessories', enfants:'Kids & Babies', sport:'Sports & Leisure', livres:'Books', informatique:'Computers', telephones:'Phones', animalerie:'Pets', beaute:'Beauty'},
+  es:{maison:'Hogar y decoración', mode:'Moda y accesorios', enfants:'Niños y bebés', sport:'Deportes y ocio', livres:'Libros', informatique:'Informática', telephones:'Teléfonos', animalerie:'Mascotas', beaute:'Belleza'},
+  ar:{maison:'المنزل والديكور', mode:'الموضة والإكسسوارات', enfants:'الأطفال والرضع', sport:'الرياضة والترفيه', livres:'الكتب', informatique:'الإعلاميات', telephones:'الهواتف', animalerie:'الحيوانات الأليفة', beaute:'الجمال والعناية'}
+};
+Object.keys(SUB_I18N).forEach(l => {
+  if(typeof I18N === 'undefined') return;
+  I18N[l] = I18N[l] || {};
+  Object.keys(SUB_I18N[l]).forEach(k => { I18N[l]['sub.' + k] = SUB_I18N[l][k]; });
+});
+
 function subKey(n){
   const raw = ((n && (n.slug||'')) + ' ' + (n && n.name || '')).toLowerCase();
   const flat = raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
