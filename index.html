@@ -376,6 +376,22 @@ nav button.active{color:var(--orange-dark);}
 <script>
 const API_BASE = 'https://www.ozannonces.ma';
 
+/* ===== Lien vers l'application ÔZAnnonces France (application Maroc uniquement) ===== */
+// Identifiant (package name) de l'application France sur Google Play, ex. 'com.votrenom.ozannonces.fr'.
+// Tant qu'il n'est pas renseigné, le lien reste masqué.
+const FR_APP_PKG = 'REMPLACER.PAR.PAQUET.FR';
+const FR_APP_TX = {
+  fr:'🇫🇷 Aussi disponible : ÔZAnnonces France',
+  en:'🇫🇷 Also available: ÔZAnnonces France',
+  es:'🇫🇷 También disponible: ÔZAnnonces Francia',
+  ar:'🇫🇷 متوفر أيضًا: ÔZAnnonces فرنسا'
+};
+function openFrApp(){ openExternal('https://play.google.com/store/apps/details?id=' + FR_APP_PKG); }
+function frAppRow(extraStyle){
+  if(!FR_APP_PKG || FR_APP_PKG.indexOf('REMPLACER') === 0) return '';
+  return `<div class="menu-row" ${extraStyle ? 'style="' + extraStyle + '"' : ''} onclick="openFrApp()"><span class="l">${FR_APP_TX[LANG] || FR_APP_TX.fr}</span><span>›</span></div>`;
+}
+
 /* ===== Conformité Google Play : liens externes, signalement, blocage, suppression de compte ===== */
 // Les achats de boosts ne sont pas proposés dans l'app (règles de paiement de Google Play) : ils restent sur le site.
 const OZ_BOOST_IN_APP = false;
@@ -2387,6 +2403,7 @@ function renderProfilLoggedIn(user){
     <div class="menu-row" onclick="openMesAnnonces()"><span class="l">📋 ${t('profile.ads')}</span><span>›</span></div>
     <div class="menu-row" onclick="openMessagerie()"><span class="l">💬 ${t('profile.msgs')}</span><span>›</span></div>
     ${user.is_admin ? `<div class="menu-row" onclick="openAdmin('open')"><span class="l">🛡️ ${ozT('adm_menu')}</span><span>›</span></div>` : ''}
+    ${frAppRow()}
     <button class="btn ghost" style="margin-top:14px;" onclick="logout()">${t('auth.logout')}</button>
     <button class="btn danger" style="margin-top:10px;" onclick="deleteAccount()">${ozT('del_btn')}</button>
     <div style="text-align:center;margin-top:16px;font-size:12.5px;color:var(--muted);">
@@ -2407,6 +2424,7 @@ function renderProfilLoggedOut(){
     <button class="btn" onclick="submitLogin()">${t('auth.login')}</button>
     <p style="text-align:center;color:var(--muted);font-size:13.5px;margin:18px 0 8px;">${t('auth.no_account')}</p>
     <button class="btn ghost" onclick="openRegister()" data-i18n="auth.create">Créer un compte</button>
+    ${frAppRow('margin-top:22px;')}
   `;
 }
 
